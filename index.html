@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Kitty Love - Para Isa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://usagif.com/wp-content/uploads/gify/hello-kitty-usagif-animation-16.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: #000;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Overlay para melhor contraste */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      z-index: 1;
+    }
+
+    /* Efeito de partículas */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .floating-kitty {
+      position: absolute;
+      animation: floatKitty 8s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    /* Container principal */
+    .container {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 40px;
+      animation: fadeInDown 2s ease-out;
+    }
+
+    .header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      background: linear-gradient(45deg, #ff4d6d, #ff69b4, #ff85c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      text-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+    }
+
+    .header p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #333;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px 30px;
+      border-radius: 25px;
+      border: 2px solid #ff69b4;
+    }
+
+    /* Grid de mensagens */
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Cards de mensagem */
+    .message-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      border: 3px solid #ff69b4;
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .message-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-right: 15px;
+      color: #ff69b4;
+    }
+
+    .card-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #ff4d6d, #ff69b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .card-content {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #ff69b4;
+      font-weight: 600;
+    }
+
+    /* Botões especiais */
+    .special-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .special-btn {
+      background: linear-gradient(45deg, #ff4d6d, #ff69b4);
+      border: none;
+      padding: 20px;
+      font-size: 1.3rem;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .special-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+      background: linear-gradient(45deg, #ff69b4, #ff85c0);
+    }
+
+    /* Modal de mensagem especial */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      animation: modalSlideIn 0.5s ease-out;
+    }
+
+    .modal-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #ff69b4;
+      margin-bottom: 20px;
+    }
+
+    .modal-text {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .modal-close {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: #ff4d6d;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 50px;
+      animation: fadeIn 3s ease-out;
+    }
+
+    .footer-content {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px 40px;
+      border-radius: 30px;
+      border: 3px solid #ff69b4;
+      box-shadow: 0 10px 35px rgba(255, 105, 180, 0.2);
+    }
+
+    .footer p {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+    }
+
+    .footer .name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #ff4d6d, #ff69b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-left: 10px;
+    }
+
+    /* Animações */
+    @keyframes floatKitty {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 3rem;
+      }
+      
+      .messages-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .special-buttons {
+        grid-template-columns: 1fr;
+      }
+      
+      .message-card {
+        padding: 25px;
+      }
+      
+      .card-title {
+        font-size: 1.6rem;
+      }
+      
+      .card-content {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .header p {
+        font-size: 1.1rem;
+        padding: 12px 20px;
+      }
+      
+      .message-card {
+        padding: 20px;
+      }
+      
+      .card-icon {
+        font-size: 2rem;
+      }
+      
+      .card-title {
+        font-size: 1.4rem;
+      }
+      
+      .special-btn {
+        padding: 16px;
+        font-size: 1.1rem;
+      }
+      
+      .footer p {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Overlay para contraste -->
+  <div class="overlay"></div>
+  
+  <!-- Hello Kitties caindo -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Conteúdo principal -->
+  <div class="container">
+    <div class="header">
+      <h1>Bem-vinda, Isa! 💖</h1>
+      <p>Esta mensagem especial foi feita só para você</p>
+    </div>
+
+    <div class="messages-grid">
+      <div class="message-card">
+        <div class="card-header">
+          <div class="card-icon">💕</div>
+          <h3 class="card-title">Amizade Verdadeira</h3>
+        </div>
+        <div class="card-content">
+          "Você é a definição de amizade verdadeira. Cada momento ao seu lado é um presente que guardo no coração!"
+        </div>
+        <div class="card-footer">Sempre sua amiga</div>
+      </div>
+
+      <div class="message-card">
+        <div class="card-header">
+          <div class="card-icon">🌟</div>
+          <h3 class="card-title">Risadas Eternas</h3>
+        </div>
+        <div class="card-content">
+          "Nossas risadas ecoam na minha mente como a melodia mais bonita. Obrigado por cada momento de alegria!"
+        </div>
+        <div class="card-footer">Sua parceira de risadas</div>
+      </div>
+
+      <div class="message-card">
+        <div class="card-header">
+          <div class="card-icon">🦋</div>
+          <h3 class="card-title">Crescimento Juntas</h3>
+        </div>
+        <div class="card-content">
+          "Ver você crescer e se tornar essa pessoa incrível é uma das maiores alegrias da minha vida. Estou tão orgulhosa!"
+        </div>
+        <div class="card-footer">Sua fã número 1</div>
+      </div>
+    </div>
+
+    <div class="special-buttons">
+      <button class="special-btn" onclick="showModal('modal1')">
+        <i class="fas fa-heart"></i> Mensagem do Coração
+      </button>
+      <button class="special-btn" onclick="showModal('modal2')">
+        <i class="fas fa-star"></i> Memória Especial
+      </button>
+      <button class="special-btn" onclick="showModal('modal3')">
+        <i class="fas fa-gift"></i> Presente Virtual
+      </button>
+    </div>
+
+    <div class="footer">
+      <div class="footer-content">
+        <p>Com todo meu amor, <span class="name">Para Isa</span> 🐾</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modais -->
+  <div class="modal" id="modal1">
+    <div class="modal-content">
+      <h3 class="modal-title">Do Fundo do Coração</h3>
+      <p class="modal-text">
+        Isa, você é a pessoa mais especial que já conheci. Sua bondade, sua força e seu sorriso iluminam o mundo ao seu redor. Obrigado por ser exatamente quem você é! 💖
+      </p>
+      <button class="modal-close" onclick="closeModal('modal1')">Fechar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal2">
+    <div class="modal-content">
+      <h3 class="modal-title">Nossa Memória</h3>
+      <p class="modal-text">
+        Lembro como se fosse hoje da primeira vez que nos demos conta de que éramos almas gêmeas. Desde então, cada momento contigo é um tesouro que guardo com carinho! ✨
+      </p>
+      <button class="modal-close" onclick="closeModal('modal2')">Fechar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal3">
+    <div class="modal-content">
+      <h3 class="modal-title">Presente Virtual</h3>
+      <p class="modal-text">
+        Este presente digital é um símbolo do meu amor por você. Que nossa amizade continue florescendo e trazendo felicidade para nossas vidas! 🎁
+      </p>
+      <button class="modal-close" onclick="closeModal('modal3')">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // Criar Hello Kitties caindo
+    function createFallingKitties() {
+      const particlesContainer = document.getElementById('particles');
+      
+      // Criar múltiplas Hello Kitties caindo
+      for (let i = 0; i < 12; i++) {
+        const kitty = document.createElement('div');
+        kitty.classList.add('floating-kitty');
+        
+        const img = document.createElement('img');
+        img.src = 'https://4.bp.blogspot.com/-SipJXzMrrVM/UmQ5DKerQGI/AAAAAAAAAt4/YDN1V6VnH3I/s1600/6586315_9ERs5.gif';
+        img.alt = 'Hello Kitty fofa girando e caindo com laço vermelho';
+        img.style.width = '70px';
+        img.style.height = '70px';
+        img.style.borderRadius = '50%';
+        
+        kitty.appendChild(img);
+        kitty.style.left = `${Math.random() * 100}%`;
+        kitty.style.animationDuration = `${10 + Math.random() * 10}s`;
+        kitty.style.animationDelay = `${Math.random() * 6}s`;
+        kitty.style.opacity = '0.8';
+        
+        particlesContainer.appendChild(kitty);
+      }
+    }
+
+    // Mostrar modal
+    function showModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+
+    // Fechar modal
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Fechar modal clicando fora
+    window.addEventListener('click', function(event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    // Efeito de digitação nos cards
+    function typeWriterEffect() {
+      const contents = document.querySelectorAll('.card-content');
+      
+      contents.forEach(content => {
+        const originalText = content.textContent;
+        content.textContent = '';
+        
+        let i = 0;
+        const speed = 40;
+        
+        function typeWriter() {
+          if (i < originalText.length) {
+            content.textContent += originalText.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+          }
+        }
+        
+        setTimeout(typeWriter, 1000 + Math.random() * 2000);
+      });
+    }
+
+    // Inicializar quando a página carregar
+    window.addEventListener('load', function() {
+      createFallingKitties();
+      setTimeout(typeWriterEffect, 500);
+      
+      // Criar mais kitties periodicamente
+      setInterval(createFallingKitties, 12000);
+    });
+
+    // Efeito de parallax suave no scroll
+    window.addEventListener('scroll', function() {
+      const scrolled = window.pageYOffset;
+      const particles = document.getElementById('particles');
+      particles.style.transform = `translateY(${scrolled * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>
+
